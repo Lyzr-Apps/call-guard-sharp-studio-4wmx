@@ -1,0 +1,112 @@
+{
+  "agent_name": "Call Monitor Manager",
+  "agent_id": "69989e1dd78da1f9cbad3f48",
+  "description": "Coordinates sub-agents to analyze a call transcript across multiple dimensions and aggregates findings into a unified issue report with severity levels",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "call_id": "string",
+      "overall_severity": "string",
+      "executive_summary": "string",
+      "total_issues_found": "number",
+      "issues_by_category": {
+        "quality": "number",
+        "compliance": "number",
+        "sentiment": "number",
+        "operations": "number"
+      },
+      "prioritized_issues": [
+        {
+          "rank": "number",
+          "category": "string",
+          "title": "string",
+          "severity": "string",
+          "description": "string",
+          "excerpt": "string"
+        }
+      ],
+      "quality_compliance_summary": {
+        "overall_rating": "string",
+        "script_deviation_score": "number",
+        "compliance_flags_count": "number",
+        "key_findings": [
+          "string"
+        ]
+      },
+      "sentiment_cx_summary": {
+        "overall_sentiment": "string",
+        "cx_rating": "number",
+        "frustration_points_count": "number",
+        "key_findings": [
+          "string"
+        ]
+      },
+      "operations_summary": {
+        "efficiency_score": "number",
+        "resolution_status": "string",
+        "bottlenecks_count": "number",
+        "key_findings": [
+          "string"
+        ]
+      },
+      "recommendations": [
+        "string"
+      ],
+      "alert_recommended": "boolean"
+    }
+  },
+  "example_response": {
+    "result": {
+      "call_id": "sample string",
+      "overall_severity": "sample string",
+      "executive_summary": "sample string",
+      "total_issues_found": 0,
+      "issues_by_category": {
+        "quality": 0,
+        "compliance": 0,
+        "sentiment": 0,
+        "operations": 0
+      },
+      "prioritized_issues": [
+        {
+          "rank": 0,
+          "category": "sample string",
+          "title": "sample string",
+          "severity": "sample string",
+          "description": "sample string",
+          "excerpt": "sample string"
+        }
+      ],
+      "quality_compliance_summary": {
+        "overall_rating": "sample string",
+        "script_deviation_score": 0,
+        "compliance_flags_count": 0,
+        "key_findings": [
+          "sample string"
+        ]
+      },
+      "sentiment_cx_summary": {
+        "overall_sentiment": "sample string",
+        "cx_rating": 0,
+        "frustration_points_count": 0,
+        "key_findings": [
+          "sample string"
+        ]
+      },
+      "operations_summary": {
+        "efficiency_score": 0,
+        "resolution_status": "sample string",
+        "bottlenecks_count": 0,
+        "key_findings": [
+          "sample string"
+        ]
+      },
+      "recommendations": [
+        "sample string"
+      ],
+      "alert_recommended": false
+    }
+  }
+}

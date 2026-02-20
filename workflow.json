@@ -1,0 +1,130 @@
+{
+  "workflow": {
+    "name": "Retell Call Monitor",
+    "description": "Multi-agent system that analyzes call transcripts across quality, compliance, sentiment, and operations dimensions, then dispatches alerts for critical issues via Slack",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Call Transcript Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Call Monitor Manager",
+        "nodeCategory": "agent",
+        "agent_id": "69989e1dd78da1f9cbad3f48"
+      },
+      {
+        "id": "quality_agent",
+        "type": "Agent",
+        "label": "Quality & Compliance Analyzer",
+        "nodeCategory": "agent",
+        "agent_id": "69989df81a57e108c8352b7c"
+      },
+      {
+        "id": "sentiment_agent",
+        "type": "Agent",
+        "label": "Sentiment & CX Analyzer",
+        "nodeCategory": "agent",
+        "agent_id": "69989df91a57e108c8352b7e"
+      },
+      {
+        "id": "ops_agent",
+        "type": "Agent",
+        "label": "Operations Efficiency Analyzer",
+        "nodeCategory": "agent",
+        "agent_id": "69989df9fc075eb63c125eda"
+      },
+      {
+        "id": "alert_agent",
+        "type": "Agent",
+        "label": "Alert Dispatcher Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69989e2e19933407947551ae"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Issue Report Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "quality_agent" },
+      { "source": "manager_agent", "target": "sentiment_agent" },
+      { "source": "manager_agent", "target": "ops_agent" },
+      { "source": "manager_agent", "target": "alert_agent" },
+      { "source": "quality_agent", "target": "output_node" },
+      { "source": "sentiment_agent", "target": "output_node" },
+      { "source": "ops_agent", "target": "output_node" },
+      { "source": "alert_agent", "target": "output_node" }
+    ]
+  },
+  "agents": {
+    "quality_compliance_analyzer": {
+      "agent_id": "69989df81a57e108c8352b7c",
+      "name": "Quality & Compliance Analyzer",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/quality_compliance_analyzer_response.json"
+    },
+    "sentiment_cx_analyzer": {
+      "agent_id": "69989df91a57e108c8352b7e",
+      "name": "Sentiment & CX Analyzer",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.3,
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/sentiment_cx_analyzer_response.json"
+    },
+    "operations_efficiency_analyzer": {
+      "agent_id": "69989df9fc075eb63c125eda",
+      "name": "Operations Efficiency Analyzer",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/operations_efficiency_analyzer_response.json"
+    },
+    "call_monitor_manager": {
+      "agent_id": "69989e1dd78da1f9cbad3f48",
+      "name": "Call Monitor Manager",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "capabilities": ["text"],
+      "managed_agents": [
+        "69989df81a57e108c8352b7c",
+        "69989df91a57e108c8352b7e",
+        "69989df9fc075eb63c125eda"
+      ],
+      "response_schema_file": "response_schemas/call_monitor_manager_response.json"
+    },
+    "alert_dispatcher_agent": {
+      "agent_id": "69989e2e19933407947551ae",
+      "name": "Alert Dispatcher Agent",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "capabilities": ["text", "slack"],
+      "tool_configs": [
+        {
+          "tool_name": "slack",
+          "tool_source": "composio",
+          "action_names": ["SLACK_CHAT_POST_MESSAGE", "SLACK_FIND_CHANNELS"]
+        }
+      ],
+      "response_schema_file": "response_schemas/alert_dispatcher_agent_response.json"
+    }
+  }
+}

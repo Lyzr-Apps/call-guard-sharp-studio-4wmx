@@ -1,0 +1,26 @@
+{
+  "app_name": "Retell Call Monitor",
+  "created_at": "2026-02-20",
+  "agent_ids": {
+    "quality_compliance_analyzer": "69989df81a57e108c8352b7c",
+    "sentiment_cx_analyzer": "69989df91a57e108c8352b7e",
+    "operations_efficiency_analyzer": "69989df9fc075eb63c125eda",
+    "call_monitor_manager": "69989e1dd78da1f9cbad3f48",
+    "alert_dispatcher_agent": "69989e2e19933407947551ae"
+  },
+  "primary_agent_id": "69989e1dd78da1f9cbad3f48",
+  "manager_agent_id": "69989e1dd78da1f9cbad3f48",
+  "sub_agent_ids": [
+    "69989df81a57e108c8352b7c",
+    "69989df91a57e108c8352b7e",
+    "69989df9fc075eb63c125eda"
+  ],
+  "independent_agent_ids": [
+    "69989e2e19933407947551ae"
+  ],
+  "provider": "OpenAI",
+  "model": "gpt-4o",
+  "tools": {
+    "alert_dispatcher_agent": ["slack"]
+  }
+}

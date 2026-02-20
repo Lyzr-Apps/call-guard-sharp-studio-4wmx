@@ -1,0 +1,26 @@
+{
+  "agent_name": "Alert Dispatcher Agent",
+  "agent_id": "69989e2e19933407947551ae",
+  "description": "Sends real-time Slack alerts when critical or high-severity issues are detected in call analysis results",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "alert_sent": "boolean",
+      "channel": "string",
+      "message_preview": "string",
+      "timestamp": "string",
+      "status": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "alert_sent": false,
+      "channel": "sample string",
+      "message_preview": "sample string",
+      "timestamp": "sample string",
+      "status": "sample string"
+    }
+  }
+}
